@@ -1,0 +1,23 @@
+name: Sync Clocked NBA into /nba/
+on:
+  schedule:
+    - cron: '47 9 * * *'   # 30 min after Clocked NBA's daily build
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy the built NBA game
+        run: |
+          mkdir -p nba
+          curl -fsSL "https://raw.githubusercontent.com/leothuejones-lab/Clocked-NBA/main/dist/index.html" -o nba/index.html
+          grep -q '<title>Clocked NBA</title>' nba/index.html
+      - name: Commit if it changed
+        run: |
+          git config user.name "clocked-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add nba
+          git diff --cached --quiet && echo "No changes" || (git commit -m "Sync Clocked NBA" && git push)
