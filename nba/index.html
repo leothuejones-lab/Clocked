@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Clocked NBA: can you clock him?">
 <meta property="og:description" content="Guess the NBA player from a blacked-out card. Active, Retired, and Last Night modes.">
-<meta property="og:url" content="https://playclocked.pages.dev/nba">
+<meta property="og:url" content="https://clockedsports.com/nba">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Clocked NBA: can you clock him?">
 <meta name="twitter:description" content="Guess the NBA player from a blacked-out card. Real stats, updated every day.">
@@ -218,7 +218,7 @@ h1 .s i{display:inline-block;font-style:normal;transform:skewX(calc(var(--skew) 
 </head>
 <body>
 <div class="wrap">
-  <nav class="sport" aria-label="Sport"><a href="https://playclocked.pages.dev/" data-s="nfl">NFL</a><a href="./" data-s="nba" class="on">NBA</a></nav>
+  <nav class="sport" aria-label="Sport"><a href="https://clockedsports.com/" data-s="nfl">NFL</a><a href="./" data-s="nba" class="on">NBA</a></nav>
   <header>
     <div class="top"><h1 aria-label="Clocked"><span class="wm">CL<svg class="watch" viewBox="-4 -7 76 89" aria-hidden="true"><rect x="25" y="-6" width="18" height="9" rx="2" fill="currentColor"/><rect x="50" y="4" width="9" height="8" rx="2" fill="currentColor" transform="rotate(40 54 8)"/><circle cx="34" cy="44" r="32" fill="none" stroke="currentColor" stroke-width="11"/><path d="M34 44 L52 24" style="stroke:var(--chyron)" stroke-width="9" stroke-linecap="round"/><circle cx="34" cy="44" r="6" style="fill:var(--chyron)"/></svg>CKED</span></h1><div class="icons"><button class="ico" id="helpBtn" type="button" aria-label="How to play">?</button><button class="ico" id="statsBtn" type="button" aria-label="Your stats"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="9" width="4" height="8"/><rect x="7" y="4" width="4" height="13"/><rect x="13" y="1" width="4" height="16"/></svg></button></div></div>
     <div class="view" role="group" aria-label="Game"><button id="vDaily" type="button" aria-pressed="true"><span><b id="dNum">Clocked</b><em id="dTheme">Today's player</em></span></button><button id="vPrac" type="button" aria-pressed="false"><span><b>Practice</b><em>Extra players</em></span></button></div>
@@ -479,7 +479,7 @@ function submit(id){
   else{replay($('card'),'shake');const gi=$('guess');gi.classList.add('bad');setTimeout(()=>gi.classList.remove('bad'),600)}
 }
 let showName=store.get('clk-showname2')===true;
-const SHARE_URL='https://playclocked.pages.dev/nba';
+const SHARE_URL='https://clockedsports.com/nba';
 function gradeOf(g){if(g===ans.id)return 'hit';if(g==='skip')return 'skip';const r=LBY[g];return r&&(r[2]===ans.pg||r[5]===ans.logo)?'close':'miss'}
 function shareText(){
   const cells=state.guesses.map(g=>({hit:'🟩',close:'🟨',miss:'🟥',skip:'⬜'})[gradeOf(g)]).join('');
