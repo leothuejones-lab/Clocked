@@ -17,21 +17,21 @@
 <meta name="twitter:description" content="Guess the NFL player from a blacked-out card. Real stats, updated every week.">
 <meta name="twitter:image" content="https://playclocked.pages.dev/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Archivo:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;700;800&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap">
 <style>
 /* Layout: one column on mowed turf; game-day broadcast graphics: hard slanted slabs, condensed numerals, the card as the hero. Single deliberate theme. */
 :root{
   --turf:#0C3A25; --turf-2:#0F4730; --slab:#08261A; --chalk:#F2F5EF; --paper:#FFFFFF; --ink:#101C15; --muted:#5E6F64;
   --rule:#E3E9E4; --chyron:#FFD23F; --chyron-dk:#C99A12; --miss:#E0402A; --hit:#22A35A; --near:#E09B13;
-  --display:"Teko","Oswald","Arial Narrow",sans-serif;
-  --body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --display:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
+  --body:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
   --skew:-9deg;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{background:var(--turf)}
-body{margin:0;background:var(--turf);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 64px,transparent 64px 128px);color:var(--chalk);font-family:var(--body);font-size:16px;line-height:1.45;padding-inline:16px;padding-block:16px 48px;min-height:100%}
+body{margin:0;background:var(--turf);color:var(--chalk);font-family:var(--body);font-size:16px;line-height:1.45;padding-inline:16px;padding-block:16px 48px;min-height:100%}
 .wrap{max-width:540px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .meta{margin-top:4px}
 
@@ -40,6 +40,7 @@ header{display:flex;flex-direction:column;gap:10px}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 h1{margin:0;font-family:var(--display);font-weight:700;font-size:56px;line-height:.8;letter-spacing:.01em;text-transform:uppercase;display:flex;align-items:flex-end;padding-top:6px}
 h1 .s{display:inline-block;background:var(--chyron);color:var(--ink);padding:6px 10px 0;margin-left:4px;transform:skewX(var(--skew))}
+.wm{white-space:nowrap}.wm .watch{height:.754em;width:auto;margin:0 .05em 0 .034em;vertical-align:-.03em}
 h1 .s i{display:inline-block;font-style:normal;transform:skewX(calc(var(--skew) * -1))}
 .tabs{display:flex;gap:2px;border-bottom:2px solid rgba(255,255,255,.14)}
 .tabs button{position:relative;font:700 15px var(--body);text-transform:uppercase;letter-spacing:.04em;border:0;background:transparent;color:var(--chalk);opacity:.6;padding:8px 12px 10px;cursor:pointer}
@@ -60,7 +61,7 @@ h1 .s i{display:inline-block;font-style:normal;transform:skewX(calc(var(--skew) 
 .seg button[aria-pressed="true"]{background:var(--chalk);color:var(--turf);border-color:var(--chalk)}
 .tabs button:focus-visible,.seg button:focus-visible,.btn:focus-visible{outline:3px solid var(--chyron);outline-offset:2px}
 
-.meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(242,245,239,.75)}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:rgba(242,245,239,.75)}
 .pips{display:flex;gap:4px}
 .pip{width:20px;height:9px;transform:skewX(var(--skew));background:rgba(255,255,255,.16)}
 .pip.used{background:var(--miss)}.pip.win{background:var(--chyron)}
@@ -71,8 +72,8 @@ h1 .s i{display:inline-block;font-style:normal;transform:skewX(calc(var(--skew) 
 .pcard{position:relative;aspect-ratio:510/300;max-width:100%;border-radius:16px;overflow:hidden;background:var(--team,#A8956A);background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(0,0,0,.18)),repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 16px);box-shadow:0 6px 0 rgba(0,0,0,.25)}
 .pcard .logo{position:absolute;top:14px;right:14px;width:17%;max-width:84px;aspect-ratio:1;border-radius:22%;overflow:hidden;border:3px solid #fff;z-index:2;background:#fff}
 .pcard .logo img{width:100%;height:100%;object-fit:contain;display:block;padding:10%}
-.pcard .pos{position:absolute;right:14px;bottom:14px;z-index:2;background:var(--paper);color:var(--ink);font-family:var(--display);font-weight:700;font-size:clamp(26px,7.5vw,38px);line-height:1;padding:6px 14px 0;transform:skewX(var(--skew));box-shadow:-5px 0 0 var(--team2,#111)}
-.pcard .tag{position:absolute;left:14px;top:14px;z-index:2;background:var(--slab);color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;transform:skewX(var(--skew))}
+.pcard .pos{position:absolute;right:14px;bottom:14px;z-index:2;background:var(--paper);color:var(--ink);font-family:var(--display);font-weight:700;font-size:clamp(26px,7.5vw,38px);line-height:1;padding:6px 14px 0;transform:skewX(var(--skew))}
+.pcard .tag{position:absolute;left:14px;top:14px;z-index:2;background:var(--slab);color:#fff;font-size:12.5px;font-weight:700;padding:4px 10px;transform:skewX(var(--skew))}
 .bust{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:94%;aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:center}
 .bust img,.bust svg{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom;transition:filter .9s ease}
 .bust svg path,.bust svg ellipse{fill:#101C15}
@@ -95,14 +96,14 @@ h1 .s i{display:inline-block;font-style:normal;transform:skewX(calc(var(--skew) 
 .clues{background:var(--paper);color:var(--ink);border-radius:4px;overflow:hidden}
 .clue{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:12px 16px;border-top:1px solid var(--rule);align-items:start}
 .clue:first-child{border-top:0}
-.clue .k{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.clue .k{font-size:12.5px;font-weight:700;color:var(--muted);padding-top:3px}
 .clue .v{min-width:0;font-weight:600}
-.locked{height:20px;background:repeating-linear-gradient(115deg,#EDF1EE 0 10px,#E1E7E2 10px 20px);display:flex;align-items:center;padding-left:9px;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.locked{height:20px;background:repeating-linear-gradient(115deg,#EDF1EE 0 10px,#E1E7E2 10px 20px);display:flex;align-items:center;padding-left:9px;font-size:12.5px;font-weight:700;color:var(--muted)}
 .clue.fresh .v{animation:peel .55s cubic-bezier(.2,.9,.3,1) both}
 @keyframes peel{from{clip-path:inset(0 100% 0 0);background:var(--chyron)}60%{background:rgba(255,210,63,.35)}to{clip-path:inset(0 0 0 0);background:transparent}}
 .stats{display:flex;flex-wrap:wrap;gap:4px 20px}
-.stat b{display:block;font-family:var(--display);font-weight:600;font-size:34px;line-height:.9;font-variant-numeric:tabular-nums;padding-top:3px}
-.stat span{font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:34px;line-height:.9;font-variant-numeric:tabular-nums;padding-top:3px}
+.stat span{font-size:12.5px;font-weight:700;color:var(--muted);}
 .teams{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .teams li{display:flex;justify-content:space-between;gap:10px}
 .teams .yr{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
@@ -120,18 +121,18 @@ h1 .s i{display:inline-block;font-style:normal;transform:skewX(calc(var(--skew) 
 .btn.ghost{background:var(--slab);color:var(--chalk);box-shadow:0 4px 0 #031009}
 .btn.ghost:active{box-shadow:0 1px 0 #031009}
 .sugg{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--paper);color:var(--ink);border-radius:3px;list-style:none;margin:0;padding:4px 0;z-index:5;max-height:280px;overflow-y:auto;box-shadow:0 8px 0 rgba(0,0,0,.25)}
-.sugg li{padding:9px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;border-left:4px solid transparent}
+.sugg li{padding:9px 14px;cursor:pointer;display:flex;align-items:center;gap:10px}
 .sugg li img{width:26px;height:26px;object-fit:contain;flex:none;border-radius:6px;background:#fff;padding:2px;border:1px solid var(--rule)}
 .sugg li span{flex:1;min-width:0;font-weight:600}
 .sugg li small{color:var(--muted);font-size:12px;font-weight:700}
-.sugg li[aria-selected="true"]{background:#F3F6F2;border-left-color:var(--chyron)}
+.sugg li[aria-selected="true"]{background:#F3F6F2}
 
 .mc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mc button{font:700 15px var(--body);text-align:left;border:0;border-radius:3px;background:var(--paper);color:var(--ink);padding:13px 14px;cursor:pointer;display:flex;align-items:center;gap:8px;min-width:0;box-shadow:0 4px 0 rgba(0,0,0,.28);border-left:5px solid var(--chyron);transition:transform .06s,box-shadow .06s}
+.mc button{font:700 15px var(--body);text-align:left;border:0;border-radius:3px;background:var(--paper);color:var(--ink);padding:13px 14px;cursor:pointer;display:flex;align-items:center;gap:8px;min-width:0;box-shadow:0 4px 0 rgba(0,0,0,.28);transition:transform .06s,box-shadow .06s}
 .mc button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
 .mc button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mc button:focus-visible{outline:3px solid var(--chyron)}
-.mc-note{grid-column:1/-1;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.mc-note{grid-column:1/-1;font-size:12px;font-weight:700;opacity:.85}
 .pcard .credit{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);z-index:3;font-size:9px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.75);text-decoration:none;white-space:nowrap}
 .pcard .credit:hover{text-decoration:underline}
 .pcard .logo.hid img{visibility:hidden}
@@ -139,8 +140,8 @@ h1 .s i{display:inline-block;font-style:normal;transform:skewX(calc(var(--skew) 
 .pcard .logo.hid::after{content:"?";position:absolute;color:#fff;font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,46px);padding-top:6px}
 @media (max-width:440px){.mc{grid-template-columns:1fr}}
 .guesses{display:flex;flex-direction:column;gap:6px}
-.g{display:flex;align-items:center;gap:8px;background:var(--slab);padding:8px 10px;border-left:4px solid var(--miss);animation:gIn .3s ease-out both}
-.g.skip{border-left-color:rgba(255,255,255,.3)}
+.g{display:flex;align-items:center;gap:8px;background:var(--slab);padding:8px 10px;animation:gIn .3s ease-out both}
+
 @keyframes gIn{from{transform:translateX(-10px);opacity:0}to{transform:none;opacity:1}}
 .g img{width:28px;height:28px;object-fit:contain;flex:none;border-radius:6px;background:#fff;padding:2px}
 .g .nm{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -161,7 +162,7 @@ h1 .s i{display:inline-block;font-style:normal;transform:skewX(calc(var(--skew) 
 .linkbtn{font:700 13px var(--body);background:none;border:0;color:var(--chalk);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0;opacity:.85}
 .result .linkbtn,.actions a{color:var(--turf)}
 .tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
-.left{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.left{font-size:12px;font-weight:700;opacity:.75}
 .probtn{font:800 12px var(--body);letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--chyron);color:var(--chyron);background:transparent;padding:5px 10px;transform:skewX(var(--skew));cursor:pointer;margin-bottom:6px}
 .probtn>span{display:inline-block;transform:skewX(calc(var(--skew) * -1))}
 .probtn.on{background:var(--chyron);color:var(--ink)}
@@ -198,7 +199,7 @@ h1 .s i{display:inline-block;font-style:normal;transform:skewX(calc(var(--skew) 
 @media (max-width:370px){h1{font-size:46px}.view b{font-size:22px}}
 .view button>span{display:flex;flex-direction:column;transform:skewX(calc(var(--skew) * -1));min-width:0}
 .view b{font-family:var(--display);font-weight:600;font-size:26px;line-height:1;padding-top:3px;white-space:nowrap;text-transform:uppercase;letter-spacing:.02em}
-.view em{font-style:normal;font:800 11px var(--body);letter-spacing:.07em;text-transform:uppercase;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view em{font-style:normal;font:700 12.5px var(--body);opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .view button[aria-pressed="true"]{background:var(--chyron);color:var(--ink);box-shadow:0 4px 0 var(--chyron-dk)}
 .view button:active{transform:skewX(var(--skew)) translateY(3px);box-shadow:0 1px 0 #031009}
 .view button:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
@@ -206,12 +207,12 @@ h1 .s i{display:inline-block;font-style:normal;transform:skewX(calc(var(--skew) 
 /* ---- stats + help sheets ---- */
 .sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
 .sgrid b{display:block;font-family:var(--display);font-weight:600;font-size:40px;line-height:1;padding-top:4px}
-.sgrid span{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sgrid span{font-size:12.5px;font-weight:700;color:var(--muted)}
 .dist{display:flex;flex-direction:column;gap:4px}
 .dist .row{display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:center;font-weight:800;font-size:13px}
 .dist .bar{background:#3A4A40;color:#fff;text-align:right;padding:3px 8px;min-width:26px;font-variant-numeric:tabular-nums}
 .dist .bar.now{background:var(--hit)}
-.k2{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.k2{font-size:12.5px;font-weight:700;color:var(--muted)}
 .howto{display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.4}
 .howto p{margin:0}
 .howto .ex{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -220,7 +221,7 @@ h1 .s i{display:inline-block;font-style:normal;transform:skewX(calc(var(--skew) 
 <body>
 <div class="wrap">
   <header>
-    <div class="top"><h1>Clock<span class="s"><i>ed</i></span></h1><div class="icons"><button class="ico" id="helpBtn" type="button" aria-label="How to play">?</button><button class="ico" id="statsBtn" type="button" aria-label="Your stats"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="9" width="4" height="8"/><rect x="7" y="4" width="4" height="13"/><rect x="13" y="1" width="4" height="16"/></svg></button></div></div>
+    <div class="top"><h1 aria-label="Clocked"><span class="wm">CL<svg class="watch" viewBox="-4 -7 76 89" aria-hidden="true"><rect x="25" y="-6" width="18" height="9" rx="2" fill="currentColor"/><rect x="50" y="4" width="9" height="8" rx="2" fill="currentColor" transform="rotate(40 54 8)"/><circle cx="34" cy="44" r="32" fill="none" stroke="currentColor" stroke-width="11"/><path d="M34 44 L52 24" style="stroke:var(--chyron)" stroke-width="9" stroke-linecap="round"/><circle cx="34" cy="44" r="6" style="fill:var(--chyron)"/></svg>CKED</span></h1><div class="icons"><button class="ico" id="helpBtn" type="button" aria-label="How to play">?</button><button class="ico" id="statsBtn" type="button" aria-label="Your stats"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="9" width="4" height="8"/><rect x="7" y="4" width="4" height="13"/><rect x="13" y="1" width="4" height="16"/></svg></button></div></div>
     <div class="view" role="group" aria-label="Game"><button id="vDaily" type="button" aria-pressed="true"><span><b id="dNum">Clocked</b><em id="dTheme">Today's player</em></span></button><button id="vPrac" type="button" aria-pressed="false"><span><b>Practice</b><em>Extra players</em></span></button></div>
     <div class="prac" id="pracBar" hidden>
     <div class="tabs" role="group" aria-label="Player pool"><button id="pAct" aria-pressed="true">Active</button><button id="pRet" aria-pressed="false">Retired</button><button id="pWk" aria-pressed="false">Last week</button></div>
@@ -585,12 +586,12 @@ function slab(c,x,y,w,h,fill){const k=Math.tan(9*Math.PI/180)*h;c.beginPath();c.
 function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 async function drawGraphic(kind){
   const reveal=kind==='result'&&showName;
-  try{await Promise.all(['700 96px Teko','600 40px Teko','800 24px Archivo','600 24px Archivo'].map(f=>document.fonts.load(f)))}catch(e){}
+  try{await Promise.all(['700 96px "Sofia Sans Extra Condensed"','600 40px "Sofia Sans Extra Condensed"','800 24px "Schibsted Grotesk"','600 24px "Schibsted Grotesk"'].map(f=>document.fonts.load(f)))}catch(e){}
   const W=1200,H=675,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
-  c.fillStyle='#0C3A25';c.fillRect(0,0,W,H);c.fillStyle='rgba(255,255,255,.03)';for(let x=0;x<W;x+=128)c.fillRect(x,0,64,H);
-  c.textBaseline='alphabetic';c.font='700 96px Teko, Arial Narrow, sans-serif';c.fillStyle='#F2F5EF';c.fillText('CLOCK',60,128);
-  const cw=c.measureText('CLOCK').width;slab(c,60+cw+6,52,112,86,'#FFD23F');c.fillStyle='#101C15';c.fillText('ED',60+cw+22,128);
-  c.font='800 22px Archivo, Arial, sans-serif';c.fillStyle='rgba(242,245,239,.75)';c.textAlign='right';
+  c.fillStyle='#0C3A25';c.fillRect(0,0,W,H);
+  c.textBaseline='alphabetic';c.font='700 96px "Sofia Sans Extra Condensed", Arial Narrow, sans-serif';c.fillStyle='#F2F5EF';{const INK=c.fillStyle,ACC=getComputedStyle(document.documentElement).getPropertyValue('--chyron').trim(),k=96/118,cw=c.measureText('CL').width,ox=60+cw+8*k,oy=128-78.5*k;c.fillText('CL',60,128);c.save();c.translate(ox,oy);c.scale(k,k);c.fillStyle=INK;c.fillRect(25,-6,18,9);c.save();c.translate(54,8);c.rotate(40*Math.PI/180);c.fillRect(-4.5,-4,9,8);c.restore();c.beginPath();c.arc(34,44,32,0,Math.PI*2);c.lineWidth=11;c.strokeStyle=INK;c.stroke();c.beginPath();c.moveTo(34,44);c.lineTo(52,24);c.lineWidth=9;c.lineCap='round';c.strokeStyle=ACC;c.stroke();c.beginPath();c.arc(34,44,6,0,Math.PI*2);c.fillStyle=ACC;c.fill();c.restore();c.fillStyle=INK;c.fillText('CKED',ox+78*k,128)}
+  
+  c.font='800 22px "Schibsted Grotesk", Arial, sans-serif';c.fillStyle='rgba(242,245,239,.75)';c.textAlign='right';
   c.fillText((mode==='special'?(CHID?'Clocked Challenge · Diehard':'Clocked #'+specialInfo().num+' · '+specialInfo().theme):PN[pool]+' · '+DIFF[diff].label+(mode==='daily'?' · Daily #'+((state.day||0)+1):' · Random')).toUpperCase(),W-60,110);c.textAlign='left';
   // card
   const lg=LOGOS[ans.logo],tc=teamCol(),X=60,Y=170,CW=620,CH=440;
@@ -599,33 +600,33 @@ async function drawGraphic(kind){
   c.strokeStyle='rgba(255,255,255,.06)';c.lineWidth=2;for(let i=-CH;i<CW;i+=18){c.beginPath();c.moveTo(X+i,Y+CH);c.lineTo(X+i+CH*.47,Y);c.stroke()}
   const sc=CH*.94/200;c.save();c.translate(X+CW/2-100*sc,Y+CH-200*sc);c.scale(sc,sc);c.fillStyle='#101C15';
   c.beginPath();c.ellipse(100,72,34,41,0,0,Math.PI*2);c.fill();c.fill(new Path2D('M100 120c-14 0-26-4-33-10l-6 10c-28 6-48 20-55 40l-4 40h196l-4-40c-7-20-27-34-55-40l-6-10c-7 6-19 10-33 10z'));c.restore();
-  if(!reveal){c.font='700 120px Teko, Arial Narrow, sans-serif';c.fillStyle='rgba(255,255,255,.92)';c.textAlign='center';c.fillText('?',X+CW/2,Y+CH*.5);c.textAlign='left'}
+  if(!reveal){c.font='700 120px "Sofia Sans Extra Condensed", Arial Narrow, sans-serif';c.fillStyle='rgba(255,255,255,.92)';c.textAlign='center';c.fillText('?',X+CW/2,Y+CH*.5);c.textAlign='left'}
   if(reveal){ // name plate like the in-game reveal
-    let fs=58;const nm=ans.name.toUpperCase();const maxW=CW*.62;c.font=`700 ${fs}px Teko, Arial Narrow, sans-serif`;while(c.measureText(nm).width>maxW&&fs>30){fs-=2;c.font=`700 ${fs}px Teko, Arial Narrow, sans-serif`}
-    const nw=c.measureText(nm).width+44;c.fillStyle='#fff';c.fillRect(X,Y+CH-100,nw,72);c.fillStyle='#FFD23F';c.fillRect(X,Y+CH-100,9,72);c.fillStyle='#101C15';c.fillText(nm,X+24,Y+CH-64+fs*.36);
-    c.save();c.translate(X+CW/2,Y+CH*.42);c.rotate(-9*Math.PI/180);c.font='700 104px Teko, Arial Narrow, sans-serif';const sl=state.won?'CLOCKED':'JUKED',sw=c.measureText(sl).width+44;
+    let fs=58;const nm=ans.name.toUpperCase();const maxW=CW*.62;c.font=`700 ${fs}px "Sofia Sans Extra Condensed", Arial Narrow, sans-serif`;while(c.measureText(nm).width>maxW&&fs>30){fs-=2;c.font=`700 ${fs}px "Sofia Sans Extra Condensed", Arial Narrow, sans-serif`}
+    const nw=c.measureText(nm).width+44;c.fillStyle='#fff';c.fillRect(X,Y+CH-100,nw,72);c.fillStyle='#101C15';c.fillText(nm,X+24,Y+CH-64+fs*.36);
+    c.save();c.translate(X+CW/2,Y+CH*.42);c.rotate(-9*Math.PI/180);c.font='700 104px "Sofia Sans Extra Condensed", Arial Narrow, sans-serif';const sl=state.won?'CLOCKED':'JUKED',sw=c.measureText(sl).width+44;
     c.fillStyle='rgba(16,28,21,.55)';c.fillRect(-sw/2,-70,sw,104);c.lineWidth=9;c.strokeStyle=state.won?'#FFD23F':'#E0402A';c.strokeRect(-sw/2,-70,sw,104);c.fillStyle=state.won?'#FFD23F':'#E0402A';c.textAlign='center';c.fillText(sl,0,18);c.restore();c.textAlign='left'}
   c.restore();
   const logoOn=showLogo();
   if(logoOn){const li=await loadImg(lg.img);const S=112,lx=X+CW-S-22,ly=Y+22;c.save();rr(c,lx,ly,S,S,24);c.fillStyle='#fff';c.fill();c.clip();if(li){const iw=li.naturalWidth||1,ih=li.naturalHeight||1,f=Math.min(S*.8/iw,S*.8/ih);c.drawImage(li,lx+(S-iw*f)/2,ly+(S-ih*f)/2,iw*f,ih*f)}c.restore();rr(c,lx,ly,S,S,24);c.lineWidth=5;c.strokeStyle='#fff';c.stroke()}
-  c.font='700 64px Teko, Arial Narrow, sans-serif';const pw=c.measureText(ans.pos).width+36;
-  slab(c,X+CW-pw-30,Y+CH-92,10,70,tc.c2);slab(c,X+CW-pw-22,Y+CH-92,pw,70,'#fff');c.fillStyle='#101C15';c.fillText(ans.pos,X+CW-pw-22+24,Y+CH-36);
+  c.font='700 64px "Sofia Sans Extra Condensed", Arial Narrow, sans-serif';const pw=c.measureText(ans.pos).width+36;
+  slab(c,X+CW-pw-22,Y+CH-92,pw,70,'#fff');c.fillStyle='#101C15';c.fillText(ans.pos,X+CW-pw-22+24,Y+CH-36);
   // right column
   const RX=730;c.fillStyle='#F2F5EF';
   if(kind==='result'){
-    c.font='700 210px Teko, Arial Narrow, sans-serif';c.fillText(`${state.won?state.guesses.length:'X'}/${MAX}`,RX,440);
-    const label=state.won?'CLOCKED':'JUKED';c.font='600 56px Teko, Arial Narrow, sans-serif';const lw=c.measureText(label).width+40;
+    c.font='700 210px "Sofia Sans Extra Condensed", Arial Narrow, sans-serif';c.fillText(`${state.won?state.guesses.length:'X'}/${MAX}`,RX,440);
+    const label=state.won?'CLOCKED':'JUKED';c.font='600 56px "Sofia Sans Extra Condensed", Arial Narrow, sans-serif';const lw=c.measureText(label).width+40;
     slab(c,RX,190,lw,64,state.won?'#FFD23F':'#E0402A');c.fillStyle=state.won?'#101C15':'#fff';c.fillText(label,RX+24,242);
     for(let i=0;i<MAX;i++){const g=state.guesses[i];slab(c,RX+i*66,478,56,26,g===undefined?'rgba(255,255,255,.16)':({hit:'#22A35A',close:'#FFD23F',skip:'rgba(255,255,255,.45)',miss:'#E0402A'})[gradeOf(g)])}
-    c.font='600 26px Archivo, Arial, sans-serif';c.fillStyle='rgba(242,245,239,.8)';c.fillText('Can you beat it?',RX,570);
+    c.font='600 26px "Schibsted Grotesk", Arial, sans-serif';c.fillStyle='rgba(242,245,239,.8)';c.fillText('Can you beat it?',RX,570);
   }else{
-    c.font='700 92px Teko, Arial Narrow, sans-serif';c.fillText('WHO IS',RX,268);c.fillText('THIS?',RX,350);
+    c.font='700 92px "Sofia Sans Extra Condensed", Arial Narrow, sans-serif';c.fillText('WHO IS',RX,268);c.fillText('THIS?',RX,350);
     const st=pool==='week'?null:ans.stats;let y=420;
-    c.font='800 18px Archivo, Arial, sans-serif';c.fillStyle='rgba(242,245,239,.7)';c.fillText(pool==='week'?('WEEK '+DATA.W.week+' LINE'):'CAREER',RX,y);y+=48;
-    c.fillStyle='#F2F5EF';c.font='600 46px Teko, Arial Narrow, sans-serif';
+    c.font='800 18px "Schibsted Grotesk", Arial, sans-serif';c.fillStyle='rgba(242,245,239,.7)';c.fillText(pool==='week'?('WEEK '+DATA.W.week+' LINE'):'CAREER',RX,y);y+=48;
+    c.fillStyle='#F2F5EF';c.font='600 46px "Sofia Sans Extra Condensed", Arial Narrow, sans-serif';
     const items=pool==='week'?ans.line:st.map(s=>fmt(s[1])+' '+s[0]);
     let lx=RX;items.slice(0,4).forEach((t,i)=>{const w=c.measureText(t).width;if(lx+w>W-50){lx=RX;y+=50}c.fillText(t,lx,y);lx+=w+26});
-    c.font='600 26px Archivo, Arial, sans-serif';c.fillStyle='#FFD23F';c.fillText(mode==='special'?'Play it at '+(SHARE_URL||'Clocked').replace(/^https?:\/\//,''):'Reply with your guess',RX,y+70);
+    c.font='600 26px "Schibsted Grotesk", Arial, sans-serif';c.fillStyle='#FFD23F';c.fillText(mode==='special'?'Play it at '+(SHARE_URL||'Clocked').replace(/^https?:\/\//,''):'Reply with your guess',RX,y+70);
   }
   return cv;
 }
