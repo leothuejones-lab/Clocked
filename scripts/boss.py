@@ -20,5 +20,7 @@ rep(".pcard.s0 .bust img{filter:brightness(0) opacity(.94)}", ".pcard.s0 .bust i
 rep(".pcard.s1 .bust img{filter:blur(14px) brightness(.55)}", ".pcard.s1 .bust img{filter:blur(26px) brightness(.5)}")
 rep(".pcard.s2 .bust img{filter:blur(6px) brightness(.8)}", ".pcard.s2 .bust img{filter:blur(12px) brightness(.75)}")
 rep("if(ok){b.innerHTML='';b.appendChild(ok);", "if(ok){b.innerHTML=SIL.replace('<svg ','<svg class=\"gen\" ');b.appendChild(ok);")
+# 3) Diehard practice: no stars either (it was serving Banchero-level All-Stars)
+rep("die:{label:'Diehard',act:p=>true,ret:p=>true,", "die:{label:'Diehard',act:p=>p.pb<=1&&!p.ap&&p.games>=" + g + ",ret:p=>!p.hof&&p.pb<=2,")
 open(p, 'w', encoding='utf-8').write(h)
 print('patched', p)
