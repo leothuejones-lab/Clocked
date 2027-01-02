@@ -75,9 +75,9 @@ h1 .s i{display:inline-block;font-style:normal;transform:skewX(calc(var(--skew) 
 .bust img,.bust svg{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom;transition:filter .9s ease}
 .bust svg path,.bust svg ellipse{fill:#0A1430}
 .bust .q{position:absolute;top:20%;left:50%;transform:translateX(-50%);font-family:var(--display);font-weight:700;font-size:clamp(52px,16vw,96px);color:rgba(255,255,255,.92);line-height:1}
-.pcard.s0 .bust img{filter:brightness(0) opacity(.94)}
-.pcard.s1 .bust img{filter:blur(14px) brightness(.55)}
-.pcard.s2 .bust img{filter:blur(6px) brightness(.8)}
+.pcard.s0 .bust img{display:none}.pcard .bust svg.gen{display:none}.pcard.s0 .bust svg.gen{display:block}
+.pcard.s1 .bust img{filter:blur(26px) brightness(.5)}
+.pcard.s2 .bust img{filter:blur(12px) brightness(.75)}
 .pcard.s3 .bust img{filter:none}
 .pcard .nameplate{position:absolute;left:0;bottom:18px;z-index:2;max-width:62%;background:var(--paper);color:var(--ink);padding:5px 14px 0 16px;font-family:var(--display);font-weight:700;font-size:clamp(22px,6vw,32px);line-height:1;text-transform:uppercase;box-shadow:inset 6px 0 0 var(--chyron);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:slideIn .45s cubic-bezier(.2,.9,.3,1) both}
 @keyframes slideIn{from{transform:translateX(-105%)}to{transform:none}}
@@ -309,7 +309,7 @@ const DIFF={
   easy:{label:'Easy',act:p=>p.pb>=4,ret:p=>p.hof||p.pb>=7,wk:25,start:2,mc:1,logo:true},
   medium:{label:'Medium',act:p=>p.pb>=3,ret:p=>p.hof||p.pb>=5,wk:50,start:1,mc:3,logo:false,logoAt:2},
   hard:{label:'Hard',act:p=>true,ret:p=>p.hof||p.pb>=3,wk:999,start:1,mc:99,logo:false,logoAt:3},
-  die:{label:'Diehard',act:p=>true,ret:p=>true,wk:999,start:1,mc:99,logo:false}};
+  die:{label:'Diehard',act:p=>p.pb<=1&&!p.ap&&p.games>=300,ret:p=>!p.hof&&p.pb<=2,wk:999,start:1,mc:99,logo:false}};
 let diff=(store.get('mp2-diff')in DIFF)?store.get('mp2-diff'):'medium';
 const SEEDS={act:2026,ret:1985,week:404},DSEED={easy:11,medium:22,hard:33,die:44};
 function poolIds(){return pool==='week'?WKSORT.slice(0,DIFF[diff].wk):POOLS[pool].filter(id=>DIFF[diff][pool](A[id]))}
@@ -321,6 +321,7 @@ DIFF.special={label:'Hard',act:p=>p.pb>=2||p.ap>=1,ret:p=>p.hof||p.pb>=3,wk:50,s
 const SP_THEMES=[['act','Sunday Star',1],['act','Monday Mystery',1],['act','Tuesday Mystery',1],[DATA.W.lines.length?'week':'act',DATA.W.lines.length?'Last Night Line':'Wednesday Mystery',1],['ret','Throwback Thursday',1],['act','Final Boss Friday',1],['act','Saturday Showdown',1]];
 function fnv(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function nextIn(){try{const q=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()),g=t=>+q.find(x=>x.type===t).value,m=1440-(g('hour')*60+g('minute'));return Math.floor(m/60)+'h '+(m%60)+'m'}catch(e){return 'a few hours'}}
+/* boss pick: same player all day, and no repeats until the whole pool has been used */function mix32(h){h^=h>>>16;h=Math.imul(h,0x85ebca6b);h^=h>>>13;h=Math.imul(h,0xc2b2ae35);h^=h>>>16;return h>>>0}function bossPick(ids,day){const used=new Set();let pick=null;for(let d=day%7;d<=day;d+=7){if(used.size>=ids.length)used.clear();let b=null,bh=-1;for(const id of ids){if(used.has(id))continue;const x=mix32(fnv(id)^Math.imul(d+1,0x9E3779B1));if(x>bh){bh=x;b=id}}used.add(b);pick=b}return pick}
 function etDate(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
 function specialInfo(){const s=etDate(),dt=new Date(s+'T12:00:00Z'),day=Math.max(0,Math.round((dt-Date.UTC(2026,11,14,12))/864e5)),t=SP_THEMES[dt.getUTCDay()];return{day,num:day+1,pool:t[0],theme:t[1],start:t[2]}}
 let prePool='act',preDiff='medium';
@@ -359,7 +360,7 @@ async function setPhoto(p){
     let src=s.src;if(s.kind==='wd'){try{src=await asBlobUrl(s.src)}catch(e){src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(wdName(p))+'?width=500'}}
     const ok=await new Promise(r=>{const img=new Image();img.alt='';img.referrerPolicy='no-referrer';img.onload=()=>r(img.naturalWidth>=40?img:null);img.onerror=()=>r(null);img.src=src});
     if(seq!==photoSeq)return;
-    if(ok){b.innerHTML='';b.appendChild(ok);photoCredit=s.kind==='wd'?wdName(p):null;paintCredit();return}
+    if(ok){b.innerHTML=SIL.replace('<svg ','<svg class="gen" ');b.appendChild(ok);photoCredit=s.kind==='wd'?wdName(p):null;paintCredit();return}
   }
   fallback();
 }
@@ -378,9 +379,9 @@ function load(){if(!CHID)view.set({m:mode,p:pool,d:diff});
   }else if(mode==='special'){
     const sp=specialInfo();pool=sp.pool;diff='special';DIFF.special.start=sp.start;
     CLUES=pool==='week'?WEEKC:CAREER;
-    const ids=pool==='week'?WKSORT.slice(0,DIFF.special.wk):POOLS[pool].filter(id=>DIFF.special[pool](A[id]));
+    const boss=sp.theme==='Final Boss Friday'&&etDate()>'2027-01-01';const ids=pool==='week'?WKSORT.slice(0,DIFF.special.wk):POOLS[pool].filter(id=>boss?(A[id].pb<=1&&!A[id].ap&&A[id].games>=300):DIFF.special[pool](A[id]));
     /* rendezvous pick: stays the same player all day even if the weekly update reshuffles the pool */
-    let best=null,bh=-1;for(const id of ids){const k=pool==='week'?WK[id].id+'|'+WK[id].line.join(','):id;const h=fnv(k+'#'+sp.day);if(h>bh){bh=h;best=id}}ans=(pool==='week'?WK:A)[best];
+    let best=null,bh=-1;if(boss)best=bossPick(ids,sp.day);else for(const id of ids){const k=pool==='week'?WK[id].id+'|'+WK[id].line.join(','):id;const h=fnv(k+'#'+sp.day);if(h>bh){bh=h;best=id}}ans=(pool==='week'?WK:A)[best];
     const s=store.get('clk-special');state=(s&&s.day===sp.day)?s:{day:sp.day,guesses:[],done:false,won:false};
     $('title').textContent=`Guess today's player`;
   }else if(mode==='daily'){
