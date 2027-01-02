@@ -1,0 +1,17 @@
+name: One-time boss Friday + photo fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/boss.py src/template.html 60
+      - run: |
+          git config user.name "clocked-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add src/template.html
+          git commit -m "Final Boss Friday picks deep cuts; photo starts as a generic outline"
+          git push
