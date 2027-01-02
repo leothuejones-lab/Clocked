@@ -30,7 +30,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Build
         env:
-          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_URL: https://clockedsports.com
         run: npm run build
       - name: Commit if anything changed
         run: |
